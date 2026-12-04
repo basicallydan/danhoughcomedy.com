@@ -1027,6 +1027,80 @@
                 margin: 0;
             }
 
+            .show-cta {
+                margin: var(--standard-padding) 0;
+                background-color: rgba(var(--color-bg), 0.3);
+                color: var(--color-text);
+                display: flex;
+                flex-direction: row;
+                text-decoration: none;
+                align-items: center;
+                color: var(--color-name);
+            }
+
+            .show-cta:hover {
+                color: var(--color-name);
+                background: rgba(var(--color-bg), 0.8);
+            }
+
+            .show-cta:hover .cta-main {
+                color: var(--color-text);
+            }
+
+            @supports (background-clip: text) or (-webkit-background-clip: text) {
+                .show-cta:hover .cta-main {
+                    display: inline-block;
+                    background: linear-gradient(-45deg, var(--marigold), var(--terracotta-glow), var(--cream), var(--sky));
+                    background-size: 200% 200%;
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    color: transparent;
+                    animation: gradient 5s ease infinite;
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .show-cta:hover .cta-main { animation: none; }
+            }
+
+            @keyframes gradient {
+                0%   { background-position: 0% 50%; }
+                50%  { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+
+            .show-cta .cta-main {
+                display: block;
+                font-weight: bold;
+                font-size: 24pt;
+                color: var(--color-text);
+            }
+
+            .show-cta .cta-sub {
+                display: block;
+                font-size: 18pt;
+            }
+
+            .cta-icon {
+                margin-right: var(--standard-padding);
+                font-size: 26pt;
+                font-weight: bold;
+                border-radius: 50%;
+                width: 55px;
+                height: 55px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: var(--color-name);
+                color: var(--color-bg);
+            }
+
+            .show-cta:hover .cta-icon {
+                /*border: 2px solid var(--color-heading);*/
+                /*color: var(--color-heading);*/
+            }
+
             @media (min-width: 1186px) {
                 .hero {
                     display: grid;
@@ -1116,6 +1190,23 @@
                 .external-icons img, .external-icons svg {
                     width: 80px;
                 }
+
+                .show-cta .cta-main {
+                    font-size: 16pt;
+                    font-size: 4.9cqi;
+                }
+
+                .show-cta .cta-sub {
+                    font-size: 14pt;
+                    font-size: 4.5cqi;
+                }
+
+                .show-cta .cta-icon {
+                    font-size: 16pt;
+                    width: 40px;
+                    height: 40px;
+                    flex-shrink: 0;
+                }
             }
 
             @media (max-width: 1185px) {
@@ -1192,83 +1283,6 @@
                 .intro { order: 1; }
                 .quick-nav { order: 2; }
                 .splash { order: 3; }
-            }
-
-            .show-cta {
-                /*padding: var(--standard-padding);*/
-                margin: var(--standard-padding) 0;
-                /*border-radius: 1rem;*/
-                /*background: rgba(155, 155, 155, 0.3);*/
-                background-color: rgba(var(--color-bg), 0.3);
-                color: var(--color-text);
-                display: flex;
-                flex-direction: row;
-                text-decoration: none;
-                align-items: center;
-                color: var(--color-name);
-            }
-
-            .show-cta:hover {
-                color: var(--color-name);
-                background: rgba(var(--color-bg), 0.8);
-            }
-
-            .show-cta:hover .cta-main {
-                color: var(--color-text);
-            }
-
-            @supports (background-clip: text) or (-webkit-background-clip: text) {
-                .show-cta:hover .cta-main {
-                    display: inline-block;
-                    background: linear-gradient(-45deg, var(--marigold), var(--terracotta-glow), var(--cream), var(--sky));
-                    background-size: 200% 200%;
-                    -webkit-background-clip: text;
-                    background-clip: text;
-                    -webkit-text-fill-color: transparent;
-                    color: transparent;
-                    animation: gradient 5s ease infinite;
-                }
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                .show-cta:hover .cta-main { animation: none; }
-            }
-
-            @keyframes gradient {
-                0%   { background-position: 0% 50%; }
-                50%  { background-position: 100% 50%; }
-                100% { background-position: 0% 50%; }
-            }
-
-            .show-cta .cta-main {
-                display: block;
-                font-weight: bold;
-                font-size: 24pt;
-                color: var(--color-text);
-            }
-
-            .show-cta .cta-sub {
-                display: block;
-                font-size: 18pt;
-            }
-
-            .cta-icon {
-                margin-right: var(--standard-padding);
-                font-size: 26pt;
-                font-weight: bold;
-                border-radius: 50%;
-                width: 55px;
-                height: 55px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                background: var(--color-name);
-                color: var(--color-bg);
-            }
-
-            .show-cta:hover .cta-icon {
-                /*border: 2px solid var(--color-heading);*/
-                /*color: var(--color-heading);*/
             }
         </style>
     </head>
